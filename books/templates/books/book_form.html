@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load form_tags %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card shadow-sm p-4">
+      <h3 class="card-title mb-3 text-center">
+        {% if form.instance.pk %}Edit Book{% else %}Add New Book{% endif %}
+      </h3>
+      <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label for="id_title" class="form-label">Title</label>
+          {{ form.title|add_class:"form-control" }}
+          {% for error in form.title.errors %}
+            <div class="text-danger small">{{ error }}</div>
+          {% endfor %}
+        </div>
+        <div class="mb-3">
+          <label for="id_author" class="form-label">Author</label>
+          {{ form.author|add_class:"form-control" }}
+          {% for error in form.author.errors %}
+            <div class="text-danger small">{{ error }}</div>
+          {% endfor %}
+        </div>
+        <div class="mb-3">
+          <label for="id_description" class="form-label">Description</label>
+          {{ form.description|add_class:"form-control" }}
+          {% for error in form.description.errors %}
+            <div class="text-danger small">{{ error }}</div>
+          {% endfor %}
+        </div>
+        <div class="mb-3">
+          <label for="id_image" class="form-label">Cover Image</label>
+          {% if form.instance.image %}
+            <div class="mb-2">
+              <img src="{{ form.instance.image.url }}" alt="Cover Image" style="max-height: 150px;">
+            </div>
+          {% endif %}
+          {{ form.image|add_class:"form-control" }}
+          {% for error in form.image.errors %}
+            <div class="text-danger small">{{ error }}</div>
+          {% endfor %}
+        </div>
+        <div class="form-check mb-3">
+          {{ form.available|add_class:"form-check-input" }}
+          <label class="form-check-label" for="id_available">Available</label>
+        </div>
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary">
+            {% if form.instance.pk %}Update Book{% else %}Add Book{% endif %}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

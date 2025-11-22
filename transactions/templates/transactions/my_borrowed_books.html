@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Borrowed Books</h2>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Cover</th>
+      <th>Title</th>
+      <th>Borrowed At</th>
+      <th>Return</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for t in borrowed_books %}
+    <tr>
+      <td>
+        {% if t.book.image %}
+        <img src="{{ t.book.image.url }}" alt="{{ t.book.title }}" style="width: 80px;">
+        {% else %}
+        {% endif %}
+      </td>
+      <td>{{ t.book.title }}</td>
+      <td>{{ t.borrowed_at|date:"M d, Y H:i" }}</td>
+      <td>
+        <a href="{% url 'return_book' t.id %}" class="btn btn-sm btn-warning">Return</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="4">You have not borrowed any books.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
